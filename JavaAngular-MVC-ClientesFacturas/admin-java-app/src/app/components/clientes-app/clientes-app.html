@@ -1,0 +1,108 @@
+<!--
+  Vista principal del módulo de gestión de clientes.
+  Este archivo define la interfaz gráfica que interactua con el usuario.
+
+  La pantalla está compuesta por dos secciones principales:
+  1) Formulario de captura: Permite registrar y editar clientes.
+     Está vinculado al componente TypeScript mediante ngModel,
+     lo que facilita la sincronización automática de los datos ingresados.
+  2)Tabla de clientes: Lista los clientes del backend y permite editarlos o eliminarlos.
+
+
+  Además, este archivo utiliza Angular para dar comportamiento dinámico a la interfaz,
+  mediante directivas como *ngIf, *ngFor, [ngClass] y eventos click, las cuales conectan
+  la vista con la lógica definida en clientes-app.ts.
+-->
+
+
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-12 mb-4 text-center">
+      <h2 class="text-primary fw-bold">Gestión de clientes <small class="text-muted fs-6">(Selección Alumnos)</small></h2>
+      <button
+        class="btn btn-primary mb-3"
+        (click)="irAFacturas()">
+
+        Ir a Facturas
+      </button>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-header text-white fw-bold" [ngClass]="editando ? 'bg-warning text-dark' : 'bg-primary'">
+          <i class="bi" [ngClass]="editando ? 'bi-pencil-square' : 'bi-person-plus-fill'"></i>
+          {{ editando ? 'Modificar cliente' : 'Agregar Nuevo Cliente' }}
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-secondary">Nombre</label>
+            <input type="text" class="form-control shadow-none" [(ngModel)]="nuevoCliente.nombre" placeholder="Ej. Juan"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-secondary">Apellido Paterno</label>
+            <input type="text" class="form-control shadow-none" [(ngModel)]="nuevoCliente.aPaterno" placeholder="Ej. Pérez" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-secondary">Apellido Materno</label>
+            <input type="text" class="form-control shadow-none" [(ngModel)]="nuevoCliente.aMaterno" placeholder="Ej. López" />
+          </div>
+
+          <button *ngIf="!editando" class="btn btn-success w-100 fw-bold mt-2 shadow-sm" (click)="guardarCliente()">
+            Guardar en Backend
+          </button>
+
+          <div *ngIf="editando" class="d-flex gap-2 mt-2">
+            <button class="btn btn-warning w-100 fw-bold shadow-sm" (click)="actualizarCliente()">
+              Actualizar
+            </button>
+            <button class="btn btn-secondary w-100 fw-bold shadow-sm" (click)="cancelarEdicion()">
+                Cancelar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-8 mb-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white fw-bold">
+          <i class="bi bi-people-fill me-2"></i>Lista de Registros Activos
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light text-secondary text-uppercase fs-7">
+            <tr>
+              <th class="ps-4">ID Cliente</th>
+              <th>Nombre completo</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let cliente of listaCliente">
+              <td class="ps-4 fw-mono text-muted fs-7">{{ cliente.idCliente }}</td>
+              <td class="fw-semibold text-dark">
+                {{ cliente.nombre }} {{ cliente.aPaterno }}
+                {{ cliente.aMaterno !== 'null' ? cliente.aMaterno : '' }}
+              </td>
+              <td class="text-center">
+                <button class="btn btn-outline-warning btn-sm px-3 me-2" (click)="seleccionarCliente(cliente)">
+                  Editar
+                </button>
+                <button class="btn btn-outline-danger btn-sm px-3" (click)="borrarCliente(cliente.idCliente)">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="listaCliente.length === 0">
+              <td colspan="3" class="text-center py-4 text-muted fst-italic">
+                No hay clientes registrados en el sistema.
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

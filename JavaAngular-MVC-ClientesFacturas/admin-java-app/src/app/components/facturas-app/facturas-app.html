@@ -1,0 +1,219 @@
+
+<div class="container mt-5">
+  <div class="row">
+
+    <div class="col-12 mb-4 text-center">
+      <h2 class="text-primary fw-bold">
+        Gestión de Facturas
+      </h2>
+      <button
+        class="btn btn-primary mb-3"
+        (click)="irAClientes()">
+
+        Ir a Clientes
+      </button>
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="col-md-4 mb-4">
+
+      <div class="card shadow-sm border-0">
+
+        <div
+          class="card-header text-white fw-bold"
+          [ngClass]="editando ? 'bg-warning text-dark' : 'bg-primary'">
+
+          {{ editando ? 'Modificar Factura' : 'Nueva Factura' }}
+
+        </div>
+
+        <div class="card-body">
+
+          <!-- ID CLIENTE -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">
+              ID Cliente
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="nuevaFactura.idCliente"
+              placeholder="ID Cliente">
+          </div>
+
+          <!-- FOLIO -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">
+              Folio
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="nuevaFactura.folio"
+              placeholder="FAC-001">
+          </div>
+
+          <!-- MONTO -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">
+              Monto Total
+            </label>
+
+            <input
+              type="number"
+              class="form-control"
+              [(ngModel)]="nuevaFactura.montoTotal">
+          </div>
+
+          <!-- BOTONES -->
+          <button
+            *ngIf="!editando"
+            class="btn btn-success w-100"
+            (click)="guardarFactura()">
+
+            Guardar Factura
+          </button>
+
+          <div *ngIf="editando" class="d-flex gap-2">
+
+            <button
+              class="btn btn-warning w-100"
+              (click)="actualizarFactura()">
+
+              Actualizar
+            </button>
+
+            <button
+              class="btn btn-secondary w-100"
+              (click)="cancelarEdicion()">
+
+              Cancelar
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- TABLA -->
+    <div class="col-md-8 mb-4">
+
+      <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white fw-bold">
+
+          Lista de Facturas
+
+        </div>
+
+        <div class="card-body border-bottom">
+
+          <div class="row">
+
+            <div class="col-md-8">
+
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="idClienteFiltro"
+                placeholder="Buscar por ID Cliente">
+
+            </div>
+
+            <div class="col-md-4 d-flex gap-2">
+
+              <button
+                class="btn btn-primary"
+                (click)="obtenerFacturasCliente()">
+
+                Buscar
+              </button>
+
+              <button
+                class="btn btn-secondary"
+                (click)="obtenerFacturas()">
+
+                Todas
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+          <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-light">
+
+            <tr>
+              <th>ID Factura</th>
+              <th>ID Cliente</th>
+              <th>Folio</th>
+              <th>Monto</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr *ngFor="let factura of listaFacturas">
+
+              <td>{{ factura.idFactura }}</td>
+
+              <td>{{ factura.idCliente }}</td>
+
+              <td>{{ factura.folio }}</td>
+
+              <td>${{ factura.montoTotal }}</td>
+
+              <td class="text-center">
+
+                <button
+                  class="btn btn-outline-warning btn-sm me-2"
+                  (click)="seleccionarFactura(factura)">
+
+                  Editar
+                </button>
+
+                <button
+                  class="btn btn-outline-danger btn-sm"
+                  (click)="borrarFactura(factura.idFactura)">
+
+                  Eliminar
+                </button>
+
+              </td>
+
+            </tr>
+
+            <tr *ngIf="listaFacturas.length === 0">
+
+              <td colspan="5" class="text-center py-4">
+
+                No existen facturas registradas.
+
+              </td>
+
+            </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
